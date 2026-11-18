@@ -124,7 +124,7 @@ def getBidDetail(type: int, code: str, tradeDate: str, token: str = "", method: 
     return XTickUtil.request(url, method, params)
 
 
-def getNews(minutes: int, tradeDate: str, token: str = "", method: str = "get") -> str:
+def getNews(minutes: int, tradeDate: str = "", token: str = "", method: str = "get") -> str:
     """
     新闻资讯-实时接口
     获取财联社、新浪财经、格隆汇、华尔街见闻等主流金融平台资讯信息。
@@ -132,7 +132,7 @@ def getNews(minutes: int, tradeDate: str, token: str = "", method: str = "get") 
     :param minutes: 最新消息时间范围
         - minutes>0：获取minutes分钟内的最新消息
         - minutes=0：按tradeDate参数获取历史数据
-    :param tradeDate: 交易日期，格式：2026-05-15
+    :param tradeDate: 可选交易日期，格式：2026-05-15；minutes为0时用于查询历史数据
     :param token: 登录网站获取token
     :param method: 请求方法，默认get
     :return: JSON字符串
@@ -140,7 +140,9 @@ def getNews(minutes: int, tradeDate: str, token: str = "", method: str = "get") 
     if not token:
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/hot/news"
-    params = {"minutes": minutes, "tradeDate": tradeDate, "token": token}
+    params = {"minutes": minutes, "token": token}
+    if tradeDate:
+        params["tradeDate"] = tradeDate
     return XTickUtil.request(url, method, params)
 
 
@@ -159,6 +161,15 @@ def getTimeKline(type: int, code: str, token: str = "", method: str = "get") -> 
     if not token:
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/hot/timekline"
+    params = {"type": type, "code": code, "token": token}
+    return XTickUtil.request(url, method, params)
+
+
+def getTimeFenbi(type: int, code: str, token: str = "", method: str = "get") -> str:
+    """分笔快照实时数据，支持最多100只股票，不支持all参数。"""
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/hot/timefenbi"
     params = {"type": type, "code": code, "token": token}
     return XTickUtil.request(url, method, params)
 

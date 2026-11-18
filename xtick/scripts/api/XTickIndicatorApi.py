@@ -49,10 +49,10 @@ token：令牌
 
 
 def ad(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str,
-       method: str = "get") -> str:
+       method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/ad"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "token": token}
+              "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -77,10 +77,10 @@ def ad(type: int, code: str, period: str, fq: str, startDate: str, endDate: str,
 
 
 def adosc(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInFastPeriod: str,
-          optInSlowPeriod: str, method: str = "get") -> str:
+          optInSlowPeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/adosc"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInFastPeriod": optInFastPeriod, "optInSlowPeriod": optInSlowPeriod, "token": token}
+              "optInFastPeriod": optInFastPeriod, "optInSlowPeriod": optInSlowPeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -104,10 +104,10 @@ def adosc(type: int, code: str, period: str, fq: str, startDate: str, endDate: s
 
 
 def obv(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        method: str = "get") -> str:
+        method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/obv"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "token": token}
+              "inReal": inReal, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -235,10 +235,10 @@ def wclprice(type: int, code: str, period: str, fq: str, startDate: str, endDate
 
 
 def adx(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-        method: str = "get") -> str:
+        method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/adx"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -262,10 +262,10 @@ def adx(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def adxr(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-         method: str = "get") -> str:
+         method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/adxr"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -292,11 +292,11 @@ def adxr(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def apo(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInFastPeriod: str, optInSlowPeriod: str, optInMAType: int, method: str = "get") -> str:
+        optInFastPeriod: str, optInSlowPeriod: str, optInMAType: int, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/apo"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "inReal": inReal, "optInFastPeriod": optInFastPeriod, "optInSlowPeriod": optInSlowPeriod,
-              "optInMAType": optInMAType, "token": token}
+              "optInMAType": optInMAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -321,10 +321,10 @@ def apo(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def aroon(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-          method: str = "get") -> str:
+          method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/aroon"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -348,10 +348,10 @@ def aroon(type: int, code: str, period: str, fq: str, startDate: str, endDate: s
 
 
 def aroonosc(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-             method: str = "get") -> str:
+             method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/aroonosc"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -374,10 +374,10 @@ def aroonosc(type: int, code: str, period: str, fq: str, startDate: str, endDate
 
 
 def bop(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str,
-        method: str = "get") -> str:
+        method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/bop"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "token": token}
+              "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -401,10 +401,10 @@ def bop(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def cci(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-        method: str = "get") -> str:
+        method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/cci"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -429,10 +429,10 @@ def cci(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def cmo(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/cmo"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -456,10 +456,10 @@ def cmo(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def dx(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-       method: str = "get") -> str:
+       method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/dx"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -488,11 +488,11 @@ def dx(type: int, code: str, period: str, fq: str, startDate: str, endDate: str,
 
 
 def macd(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInFastPeriod: str, optInSlowPeriod: str, optInSignalPeriod: str, method: str = "get") -> str:
+         optInFastPeriod: str, optInSlowPeriod: str, optInSignalPeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/macd"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "inReal": inReal, "optInFastPeriod": optInFastPeriod, "optInSlowPeriod": optInSlowPeriod,
-              "optInSignalPeriod": optInSignalPeriod, "token": token}
+              "optInSignalPeriod": optInSignalPeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -525,12 +525,12 @@ def macd(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 def macdext(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
             optInFastPeriod: str, optInFastMAType: int, optInSlowPeriod: str, optInSlowMAType: int,
-            optInSignalPeriod: str, optInSignalMAType: int, method: str = "get") -> str:
+            optInSignalPeriod: str, optInSignalMAType: int, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/macdext"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "inReal": inReal, "optInFastPeriod": optInFastPeriod, "optInFastMAType": optInFastMAType,
               "optInSlowPeriod": optInSlowPeriod, "optInSlowMAType": optInSlowMAType,
-              "optInSignalPeriod": optInSignalPeriod, "optInSignalMAType": optInSignalMAType, "token": token}
+              "optInSignalPeriod": optInSignalPeriod, "optInSignalMAType": optInSignalMAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -557,10 +557,10 @@ def macdext(type: int, code: str, period: str, fq: str, startDate: str, endDate:
 
 
 def macdfix(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-            optInSignalPeriod: str, method: str = "get") -> str:
+            optInSignalPeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/macdfix"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInSignalPeriod": optInSignalPeriod, "token": token}
+              "inReal": inReal, "optInSignalPeriod": optInSignalPeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -584,10 +584,10 @@ def macdfix(type: int, code: str, period: str, fq: str, startDate: str, endDate:
 
 
 def mfi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-        method: str = "get") -> str:
+        method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/mfi"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -611,10 +611,10 @@ def mfi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def minusdi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-            method: str = "get") -> str:
+            method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/minusdi"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -638,10 +638,10 @@ def minusdi(type: int, code: str, period: str, fq: str, startDate: str, endDate:
 
 
 def minusdm(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-            method: str = "get") -> str:
+            method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/minusdm"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -666,10 +666,10 @@ def minusdm(type: int, code: str, period: str, fq: str, startDate: str, endDate:
 
 
 def mom(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/mom"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -693,10 +693,10 @@ def mom(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def plusdi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-           method: str = "get") -> str:
+           method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/plusdi"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -720,10 +720,10 @@ def plusdi(type: int, code: str, period: str, fq: str, startDate: str, endDate: 
 
 
 def plusdm(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-           method: str = "get") -> str:
+           method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/plusdm"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -750,11 +750,11 @@ def plusdm(type: int, code: str, period: str, fq: str, startDate: str, endDate: 
 
 
 def ppo(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInFastPeriod: str, optInSlowPeriod: str, optInMAType: int, method: str = "get") -> str:
+        optInFastPeriod: str, optInSlowPeriod: str, optInMAType: int, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/ppo"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "inReal": inReal, "optInFastPeriod": optInFastPeriod, "optInSlowPeriod": optInSlowPeriod,
-              "optInMAType": optInMAType, "token": token}
+              "optInMAType": optInMAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -779,10 +779,10 @@ def ppo(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def roc(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/roc"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -807,10 +807,10 @@ def roc(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def rocp(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInTimePeriod: str, method: str = "get") -> str:
+         optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/rocp"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -835,10 +835,10 @@ def rocp(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def rocr(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInTimePeriod: str, method: str = "get") -> str:
+         optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/rocr"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -863,10 +863,10 @@ def rocr(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def rocr100(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-            optInTimePeriod: str, method: str = "get") -> str:
+            optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/rocr100"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -891,10 +891,10 @@ def rocr100(type: int, code: str, period: str, fq: str, startDate: str, endDate:
 
 
 def rsi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/rsi"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -924,12 +924,12 @@ def rsi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 def stoch(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInFastK_Period: str,
           optInSlowK_Period: str, optInSlowK_MAType: int, optInSlowD_Period: str, optInSlowD_MAType: int,
-          method: str = "get") -> str:
+          method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/stoch"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "optInFastK_Period": optInFastK_Period, "optInSlowK_Period": optInSlowK_Period,
               "optInSlowK_MAType": optInSlowK_MAType, "optInSlowD_Period": optInSlowD_Period,
-              "optInSlowD_MAType": optInSlowD_MAType, "token": token}
+              "optInSlowD_MAType": optInSlowD_MAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -956,11 +956,11 @@ def stoch(type: int, code: str, period: str, fq: str, startDate: str, endDate: s
 
 
 def stochf(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInFastK_Period: str,
-           optInFastD_Period: str, optInFastD_MAType: int, method: str = "get") -> str:
+           optInFastD_Period: str, optInFastD_MAType: int, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/stochf"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "optInFastK_Period": optInFastK_Period, "optInFastD_Period": optInFastD_Period,
-              "optInFastD_MAType": optInFastD_MAType, "token": token}
+              "optInFastD_MAType": optInFastD_MAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -990,11 +990,11 @@ def stochf(type: int, code: str, period: str, fq: str, startDate: str, endDate: 
 
 def stochrsi(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
              optInTimePeriod: str, optInFastK_Period: str, optInFastD_Period: str, optInFastD_MAType: int,
-             method: str = "get") -> str:
+             method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/stochrsi"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "inReal": inReal, "optInTimePeriod": optInTimePeriod, "optInFastK_Period": optInFastK_Period,
-              "optInFastD_Period": optInFastD_Period, "optInFastD_MAType": optInFastD_MAType, "token": token}
+              "optInFastD_Period": optInFastD_Period, "optInFastD_MAType": optInFastD_MAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1019,10 +1019,10 @@ def stochrsi(type: int, code: str, period: str, fq: str, startDate: str, endDate
 
 
 def trix(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInTimePeriod: str, method: str = "get") -> str:
+         optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/trix"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1048,11 +1048,11 @@ def trix(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def ultosc(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod1: str,
-           optInTimePeriod2: str, optInTimePeriod3: str, method: str = "get") -> str:
+           optInTimePeriod2: str, optInTimePeriod3: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/ultosc"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "optInTimePeriod1": optInTimePeriod1, "optInTimePeriod2": optInTimePeriod2,
-              "optInTimePeriod3": optInTimePeriod3, "token": token}
+              "optInTimePeriod3": optInTimePeriod3, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1076,10 +1076,10 @@ def ultosc(type: int, code: str, period: str, fq: str, startDate: str, endDate: 
 
 
 def willr(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-          method: str = "get") -> str:
+          method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/willr"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1241,10 +1241,10 @@ def httrendmode(type: int, code: str, period: str, fq: str, startDate: str, endD
 
 
 def dema(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInTimePeriod: str, method: str = "get") -> str:
+         optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/dema"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1269,10 +1269,10 @@ def dema(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def ema(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/ema"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1297,10 +1297,10 @@ def ema(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def kama(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInTimePeriod: str, method: str = "get") -> str:
+         optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/kama"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1327,10 +1327,10 @@ def kama(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def mama(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInFastLimit: str, optInSlowLimit: str, method: str = "get") -> str:
+         optInFastLimit: str, optInSlowLimit: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/mama"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInFastLimit": optInFastLimit, "optInSlowLimit": optInSlowLimit, "token": token}
+              "inReal": inReal, "optInFastLimit": optInFastLimit, "optInSlowLimit": optInSlowLimit, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1355,10 +1355,10 @@ def mama(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def sma(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/sma"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1384,10 +1384,10 @@ def sma(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def t3(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-       optInTimePeriod: str, optInVFactor: str, method: str = "get") -> str:
+       optInTimePeriod: str, optInVFactor: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/t3"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "optInVFactor": optInVFactor, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "optInVFactor": optInVFactor, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1412,10 +1412,10 @@ def t3(type: int, code: str, period: str, fq: str, startDate: str, endDate: str,
 
 
 def tema(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-         optInTimePeriod: str, method: str = "get") -> str:
+         optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/tema"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1440,10 +1440,10 @@ def tema(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def trima(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-          optInTimePeriod: str, method: str = "get") -> str:
+          optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/trima"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -1468,10 +1468,10 @@ def trima(type: int, code: str, period: str, fq: str, startDate: str, endDate: s
 
 
 def wma(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-        optInTimePeriod: str, method: str = "get") -> str:
+        optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/wma"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -3803,10 +3803,10 @@ def sum(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def atr(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-        method: str = "get") -> str:
+        method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/atr"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -3830,10 +3830,10 @@ def atr(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 
 
 def natr(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInTimePeriod: str,
-         method: str = "get") -> str:
+         method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/natr"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInTimePeriod": optInTimePeriod, "token": token}
+              "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -3856,10 +3856,10 @@ def natr(type: int, code: str, period: str, fq: str, startDate: str, endDate: st
 
 
 def truerange(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str,
-              method: str = "get") -> str:
+              method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/truerange"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "token": token}
+              "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -4145,11 +4145,11 @@ def variance(type: int, code: str, period: str, fq: str, startDate: str, endDate
 
 
 def bbands(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-           optInTimePeriod: str, optInNbDevUp: str, optInNbDevDn: str, optInMAType: int, method: str = "get") -> str:
+           optInTimePeriod: str, optInNbDevUp: str, optInNbDevDn: str, optInMAType: int, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/bbands"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "inReal": inReal, "optInTimePeriod": optInTimePeriod, "optInNbDevUp": optInNbDevUp,
-              "optInNbDevDn": optInNbDevDn, "optInMAType": optInMAType, "token": token}
+              "optInNbDevDn": optInNbDevDn, "optInMAType": optInMAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -4173,10 +4173,10 @@ def bbands(type: int, code: str, period: str, fq: str, startDate: str, endDate: 
 
 
 def httrendline(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-                method: str = "get") -> str:
+                method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/httrendline"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "token": token}
+              "inReal": inReal, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -4201,10 +4201,10 @@ def httrendline(type: int, code: str, period: str, fq: str, startDate: str, endD
 
 
 def midpoint(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-             optInTimePeriod: str, method: str = "get") -> str:
+             optInTimePeriod: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/midpoint"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -4257,10 +4257,10 @@ def midprice(type: int, code: str, period: str, fq: str, startDate: str, endDate
 
 
 def movingaverage(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, inReal: int,
-                  optInTimePeriod: str, optInMAType: int, method: str = "get") -> str:
+                  optInTimePeriod: str, optInMAType: int, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/movingaverage"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "optInMAType": optInMAType, "token": token}
+              "inReal": inReal, "optInTimePeriod": optInTimePeriod, "optInMAType": optInMAType, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -4285,10 +4285,10 @@ def movingaverage(type: int, code: str, period: str, fq: str, startDate: str, en
 
 
 def sar(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInAcceleration: str,
-        optInMaximum: str, method: str = "get") -> str:
+        optInMaximum: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/sar"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
-              "optInAcceleration": optInAcceleration, "optInMaximum": optInMaximum, "token": token}
+              "optInAcceleration": optInAcceleration, "optInMaximum": optInMaximum, "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)
 
 
@@ -4321,7 +4321,7 @@ def sar(type: int, code: str, period: str, fq: str, startDate: str, endDate: str
 def sarext(type: int, code: str, period: str, fq: str, startDate: str, endDate: str, token: str, optInStartValue: str,
            optInOffsetOnReverse: str, optInAccelerationInitLong: str, optInAccelerationLong: str,
            optInAccelerationMaxLong: str, optInAccelerationInitShort: str, optInAccelerationShort: str,
-           optInAccelerationMaxShort: str, method: str = "get") -> str:
+           optInAccelerationMaxShort: str, method: str = "get", scale: int = 3, round: int = 1) -> str:
     url = Config.SERVER_URL + "/doc/sarext"
     params = {"type": type, "code": code, "period": period, "fq": fq, "startDate": startDate, "endDate": endDate,
               "optInStartValue": optInStartValue, "optInOffsetOnReverse": optInOffsetOnReverse,
@@ -4329,5 +4329,5 @@ def sarext(type: int, code: str, period: str, fq: str, startDate: str, endDate: 
               "optInAccelerationMaxLong": optInAccelerationMaxLong,
               "optInAccelerationInitShort": optInAccelerationInitShort,
               "optInAccelerationShort": optInAccelerationShort, "optInAccelerationMaxShort": optInAccelerationMaxShort,
-              "token": token}
+              "scale": scale, "round": round, "token": token}
     return XTickUtil.request(url, method, params)

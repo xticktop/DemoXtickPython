@@ -125,3 +125,19 @@ def getFqKlineUpdate(type: int, fq: str, tradeDate: str, token: str = "", method
     url = Config.SERVER_URL + "/doc/order/fqkline"
     params = {"type": type, "fq": fq, "tradeDate": tradeDate, "token": token}
     return XTickUtil.request(url, method, params)
+
+
+def getLhb(tradeDate: str, token: str = "", method: str = "get") -> str:
+    """
+    龙虎榜历史数据，盘后更新。
+
+    :param tradeDate: 交易日期
+    :param token: 登录网站获取token
+    :param method: 请求方法，默认get
+    :return: JSON字符串
+    """
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/order/lhb"
+    params = {"tradeDate": tradeDate, "token": token}
+    return XTickUtil.request(url, method, params)

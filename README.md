@@ -212,18 +212,68 @@ XTick是一个专业的金融行情数据API服务平台，为量化交易、投
 
 ## 📡 API接口文档
 
-XTick平台提供**六大类API接口**，共计**86+个接口**。
+XTick平台提供六大类API接口，共计90个接口。接口参数、权限等级和返回字段以[完整API文档](xtick/references/apidoc.md)为准。
 
 ### 接口分类总览
 
 | 接口分类 | 接口数量 | 主要功能 |
 |---------|---------|----------|
-| 行情数据接口 | 8个 | 股票列表、交易日历、K线数据、财务数据等 |
+| 行情数据接口 | 9个 | 股票列表、交易日历、K线、财务及股本数据等 |
 | 盯盘数据接口 | 7个 | 龙虎榜、日K线、分钟K线、买卖五档、成交统计等 |
-| 核心数据接口 | 8个 | 竞价数据、核心指标、除权、停牌、ST、分笔分价等 |
-| 短线热点接口 | 10个 | 连板天梯、市场情绪、资金流向、新闻、概念板块等 |
+| 核心数据接口 | 9个 | 竞价数据、核心指标、K线、除权、停牌、分笔分价等 |
+| 短线热点接口 | 12个 | 连板天梯、市场情绪、资金流向、分笔快照、新闻、概念板块等 |
 | 量化因子接口 | 2个 | 实时和历史量化因子数据 |
-| 金融指标接口 | 51+个 | MACD、RSI、KDJ等技术指标计算 |
+| 金融指标接口 | 51个 | MACD、RSI、KDJ等技术指标计算 |
+
+### 实时集合竞价、分钟行情与短线热点数据
+
+XTick 提供沪深京股票实时集合竞价、盘中分钟行情和短线热点数据 API。实时接口使用 `http://api.xtick.top` 作为基础地址，并通过 `token` 参数认证。
+
+#### 如何获取实时集合竞价数据？
+
+调用核心数据接口 `/doc/core/bidtime`。接口在交易日 **9:15–9:25** 集合竞价期间返回最新竞价数据，每次请求可获取当前最新记录。`type` 固定为 `1`（沪深京 A 股）；`code` 支持单只股票、逗号分隔的批量代码（最多100只）或 `all` 全市场。可选参数 `option` 接收 JSON 字符串，用于筛选、排序和限制返回条数；通过 GET 请求传递时需先进行 URL 编码。
+
+```bash
+curl "http://api.xtick.top/doc/core/bidtime?type=1&code=000001&token=YOUR_TOKEN"
+```
+
+竞价结果包含 `price`（最新价）、`close`（前收盘价）、`jjzf`（竞价涨幅）、`jjl`（竞价量）、`jje`（竞价金额）、`nol`/`noe`（未匹配量/金额）和 `trend`（交易方向）。需要查询单只股票的竞价明细，可使用 `/doc/hot/biddetail`；需要查询某日全市场竞价详情，可使用严格限流的 `/doc/hot/dayupdate`，详见下方热点接口说明。
+
+#### 如何获取实时分钟数据？
+
+根据查询范围选择分钟行情接口：
+
+| 接口 | 适用场景 | 参数与范围 |
+|---|---|---|
+| `/doc/kline/minute` | 获取单只标的日内 1 分钟数据，并指定复权方式 | `type`、单个 `code`、`fq`、`token`；不支持批量或 `all` |
+| `/doc/order/minute` | 盘中盯盘，获取单只、批量或全市场实时分钟 K 线 | `type`、`code`、`token`；批量最多100只，支持 `code=all` |
+
+标的类型 `type`：`1` 沪深京 A 股、`2` 沪深指数、`3` 港股、`4` ETF、`5` 沪深可转债。`/doc/kline/minute` 还需传入复权参数 `fq`（1不复权、2前复权、3后复权、4等比前复权、5等比后复权）。分钟数据返回时间、开高低收、成交量、成交额和 `preClose`；9:30 前 `preClose` 是前一交易日收盘价，9:30 后是前一分钟收盘价。
+
+```bash
+# 单只股票、指定复权方式的一分钟数据
+curl "http://api.xtick.top/doc/kline/minute?type=1&code=000001&fq=1&token=YOUR_TOKEN"
+
+# 全市场实时分钟K线
+curl "http://api.xtick.top/doc/order/minute?type=1&code=all&token=YOUR_TOKEN"
+```
+
+#### XTick 短线热点 API 提供哪些数据？
+
+短线热点接口覆盖涨跌停梯队、市场情绪、资金流、竞价、盘中分时、新闻资讯和概念板块。重点接口如下：
+
+| 数据 | 接口 | 主要内容与查询方式 |
+|---|---|---|
+| 连板天梯 | `/doc/hot/board` | 沪深京 A 股或 ETF 的涨停板、跌停板、炸板列表；`flag=1/2/3` 分别表示涨停、跌停、炸板，盘中实时查询时 `tradeDate` 使用当天交易日 |
+| 市场情绪 | `/doc/hot/emotion` | 涨停数、跌停数、炸板数、连板高度及各梯队晋级率；盘中查询时 `tradeDate` 使用当天交易日 |
+| 实时资金流向 | `/doc/hot/timemoney` | 个股或最多100只股票的主买/主卖单数、成交笔数及大小单成交额和成交量；不支持 `all` |
+| 历史资金流向 | `/doc/hot/historymoney` | 查询个股日期范围，或使用同一天的 `startDate`、`endDate` 配合 `code=all` 获取全市场数据；不支持多个代码批量查询 |
+| 竞价历史与明细 | `/doc/hot/bidhistory`、`/doc/hot/biddetail` | 竞价历史保留竞价阶段最后记录和开盘数据；竞价明细查询单只股票，通常在9:25竞价完成后更新 |
+| 日内分时与分笔快照 | `/doc/hot/timekline`、`/doc/hot/timefenbi` | 查询单只股票盘中价格轨迹或实时成交快照；分笔快照支持最多100只，不支持 `all` |
+| 财经新闻 | `/doc/hot/news` | 聚合多个财经资讯源；`minutes>0` 查询最近N分钟，`minutes=0` 按可选 `tradeDate` 查询历史 |
+| 概念板块 | `/doc/hot/bk`、`/doc/hot/gainian` | 按板块分类查询成分股，或查询单只股票关联的概念、行业和地域板块 |
+
+`/doc/hot/dayupdate` 可按 `dataType=bid` 获取全市场竞价详情，或按 `1m`、`5m`、`15m`、`30m`、`1h` 获取全市场分钟数据。该接口数据量大且严格限流：成功获取后当天完整数据不会再变化，不要重复请求或并发轮询；仅提供最近一周的增量数据。所有热点数据的完整参数、返回字段和权限要求见[API接口参考](xtick/references/apidoc.md)。
 
 ### 通用说明
 
@@ -296,11 +346,11 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：获取多周期K线数据（1m/5m/15m/30m/1h/1d/1w/1mon/1q/1y），支持复权。
 
-**请求参数**：type, code(单个股票), fq, period, startDate, endDate, token
+**请求参数**：type, code(仅单个股票，不支持批量或`all`), fq, period, startDate, endDate, token
 
 **注意事项**：
-- 分钟数据单次请求时间跨度不超过31天
-- 支持code=all获取全市场数据（仅最近一个月）
+- 分钟周期单次请求的日期跨度不超过30天
+- 获取盘中实时数据时，`endDate`填写当天交易日日期
 
 #### 1.5 股东数
 
@@ -330,9 +380,19 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：获取十大流通股东数据（2004年至今）。
 
+#### 1.9 股本表
+
+**接口地址**：`/doc/capital`
+
+**功能描述**：获取公司上市至今的股本数据，仅支持单个股票，不支持批量或`all`参数。
+
+**请求参数**：code, startDate, endDate, token
+
 ---
 
 ### 2️⃣ 盯盘数据接口 (Watch Data APIs)
+
+包含龙虎榜历史、实时日K线、分钟K线、深度行情、成交统计和复权日K线更新接口。各接口的准确参数见[完整API文档](xtick/references/apidoc.md)。
 
 #### 2.1 日K线-实时数据
 
@@ -340,7 +400,7 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：获取盘中实时日K线数据，支持批量和全推。
 
-**请求参数**：type, code(支持单个/批量最多50个/all), token
+**请求参数**：type, code(支持单个/批量最多100个/all), token
 
 #### 2.2 分钟K线-实时数据
 
@@ -370,6 +430,22 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：按交易日获取全市场成交额统计。
 
+#### 2.6 日K线复权-更新接口
+
+**接口地址**：`/doc/order/fqkline`
+
+**功能描述**：盘后获取当天全市场日K线复权增量数据，仅支持近一周内的日期。
+
+**请求参数**：type, fq, tradeDate, token
+
+#### 2.7 龙虎榜-历史数据
+
+**接口地址**：`/doc/order/lhb`
+
+**功能描述**：获取龙虎榜详情历史数据，盘后更新。
+
+**请求参数**：tradeDate, token
+
 ---
 
 ### 3️⃣ 核心数据接口 (Core Data APIs)
@@ -380,7 +456,7 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：获取交易日盘中实时竞价数据（9:15-9:25）。
 
-**请求参数**：type, code(支持单个/批量/all), token
+**请求参数**：type, code(支持单个/批量最多100个/all), option(可选JSON过滤和排序), token
 
 #### 3.2 核心指标-实时接口
 
@@ -432,6 +508,14 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：获取股票分价成交数据，盘后更新。
 
+#### 3.9 K线行情
+
+**接口地址**：`/doc/core/batchkline`
+
+**功能描述**：盘中实时批量获取K线。`time=0`获取最新K线，`time=-1`获取当天K线，或传入K线时间戳；单次返回总记录数不超过6000条。
+
+**请求参数**：type, code, time, period, token
+
 ---
 
 ### 4️⃣ 短线热点接口 (Hot Spot APIs)
@@ -456,9 +540,17 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **功能描述**：获取资金流数据，盘中实时更新。
 
-**请求参数**：type, code(单个/all), startDate, endDate, token
+**请求参数**：type, code(支持批量，最多100个；不支持`all`), token
 
-#### 4.4 竞价数据-历史接口
+#### 4.4 资金流向-历史接口
+
+**接口地址**：`/doc/hot/historymoney`
+
+**功能描述**：获取沪深京股票交易日资金流向历史数据，盘后更新。
+
+**请求参数**：type, code, startDate, endDate, token
+
+#### 4.5 竞价数据-历史接口
 
 **接口地址**：`/doc/hot/bidhistory`
 
@@ -466,27 +558,35 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **请求参数**：type, code, seq(0-9:25数据, 1-倒数第二条), startDate, endDate, token
 
-#### 4.5 竞价详情-实时接口
+#### 4.6 竞价详情-实时接口
 
 **接口地址**：`/doc/hot/biddetail`
 
 **功能描述**：获取开盘集合竞价阶段个股的所有竞价信息，9:25更新。
 
-#### 4.6 新闻资讯-实时接口
+#### 4.7 新闻资讯-实时接口
 
 **接口地址**：`/doc/hot/news`
 
 **功能描述**：获取财联社、新浪财经、格隆汇、华尔街见闻等主流金融平台资讯。
 
-**请求参数**：minutes(>0获取最近分钟数, =0按tradeDate获取历史), tradeDate, token
+**请求参数**：minutes(>0获取最近分钟数, =0按tradeDate获取历史), tradeDate(可选), token
 
-#### 4.7 日内分时-实时接口
+#### 4.8 日内分时-实时接口
 
 **接口地址**：`/doc/hot/timekline`
 
 **功能描述**：获取股票盘中日内分时数据。
 
-#### 4.8 概念板块成分股数据
+#### 4.9 分笔快照-实时数据
+
+**接口地址**：`/doc/hot/timefenbi`
+
+**功能描述**：获取股票盘中实时分笔成交快照，支持最多100只股票，不支持`all`参数。
+
+**请求参数**：type, code, token
+
+#### 4.10 概念板块成分股数据
 
 **接口地址**：`/doc/hot/bk`
 
@@ -494,13 +594,13 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 **请求参数**：symbol(sw1/sw2/sw3申万行业, zjh1/zjh2证监会行业, bdy1/bdy2地域, ahy行业, afg风格, agn/bgn/cgn概念), token
 
-#### 4.9 股票关联概念板块数据
+#### 4.11 股票关联概念板块数据
 
 **接口地址**：`/doc/hot/gainian`
 
 **功能描述**：获取个股关联的概念板块、地域板块、行业板块数据。
 
-#### 4.10 增量更新
+#### 4.12 增量更新
 
 **接口地址**：`/doc/hot/dayupdate`
 
@@ -546,7 +646,7 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 
 ### 6️⃣ 金融指标接口 (Indicator APIs)
 
-提供51+技术指标计算，每个指标对应独立API端点。
+提供51个文档列出的技术指标计算接口，每个指标对应独立API端点。
 
 **主要指标**：
 - **趋势指标**：AD(累积/分布线), MACD(平滑异同移动平均线), SMA(简单移动平均), EMA(指数移动平均)
@@ -570,13 +670,12 @@ GET http://api.xtick.top/doc/stockinfo?symbol=all&token=YOUR_TOKEN
 ```
 xtick/scripts/
 ├── api/
-│   ├── XTickBaseApi.py        # 基础数据接口（8个接口）
-│   ├── XTickMarketApi.py      # 行情数据接口（8个接口）
+│   ├── XTickMarketApi.py      # 行情数据接口（9个接口）
 │   ├── XTickWatchApi.py       # 盯盘数据接口（7个接口）
-│   ├── XTickCoreApi.py        # 核心数据接口（8个接口）
-│   ├── XTickHotApi.py         # 短线热点接口（10个接口）
+│   ├── XTickCoreApi.py        # 核心数据接口（9个接口）
+│   ├── XTickHotApi.py         # 短线热点接口（12个接口）
 │   ├── XTickQuantApi.py       # 量化因子接口（2个接口）
-│   ├── XTickIndicatorApi.py   # 金融指标接口（51+个指标）
+│   ├── XTickIndicatorApi.py   # 金融指标接口（51个文档接口）
 ├── XTickStockApiClient.py     # 完整测试客户端
 ├── Config.py                  # 配置文件
 └── util/
@@ -590,6 +689,26 @@ xtick/scripts/
 
 ```bash
 pip install -r requirements.txt
+```
+
+#### 使用 PyPI 上的 XTick Skill
+
+也可以从 [PyPI](https://pypi.org/project/xtick-skill/) 安装 Skill 包（Python 3.8+）：
+
+```bash
+python -m pip install xtick-skill
+```
+
+该包包含 `xtick/SKILL.md`、API 参考文档和 Python 示例代码。安装后，将包内的 `xtick` 目录复制到所用 AI 工具的 Skills 搜索目录中；安装 Python 包本身不会自动注册 Skill。可用以下命令查看已安装文件所在位置：
+
+```bash
+python -c "import importlib.metadata as m; print(m.distribution('xtick-skill').locate_file('xtick'))"
+```
+
+如需运行完整 Python 示例，请在项目目录安装其额外依赖并配置 Token：
+
+```bash
+python -m pip install pandas
 ```
 
 #### 2. 配置Token
@@ -645,10 +764,10 @@ from xtick.scripts.XTickStockApiClient import XTickStockApiClient
 client = XTickStockApiClient()
 
 # 按需选择要测试的接口
-client.demoForMarketApi()       # 行情数据接口（8个）
+client.demoForMarketApi()       # 行情数据接口（9个）
 client.demoForWatchApi()        # 盯盘数据接口（7个）
-client.demoForCoreApi()         # 核心数据接口（8个）
-client.demoForHotApi()          # 短线热点接口（10个）
+client.demoForCoreApi()         # 核心数据接口（9个）
+client.demoForHotApi()          # 短线热点接口（12个）
 client.demoForQuantApi()        # 量化因子接口（2个）
 client.demoForIndicatorApi()    # 金融指标接口（示例）
 
@@ -670,7 +789,7 @@ curl "http://api.xtick.top/doc/stockinfo?symbol=index&token=YOUR_TOKEN"
 curl "http://api.xtick.top/doc/kline/market?type=1&code=000001&fq=1&period=1d&startDate=2024-01-01&endDate=2024-12-31&token=YOUR_TOKEN"
 
 # 获取实时买卖五档
-curl "http://api.xtick.top/doc/order/five?type=1&code=000001&token=YOUR_TOKEN"
+curl "http://api.xtick.top/doc/order/deep?type=1&code=000001&token=YOUR_TOKEN"
 ```
 
 ### Python调用示例
@@ -715,7 +834,7 @@ print(f"数据条数: {len(df)}")
 
 1. **频率限制**：请合理控制API调用频率，避免频繁请求
 2. **批量限制**：批量查询时单次最多50个股票代码
-3. **时间跨度**：分钟数据单次请求时间跨度不超过31天
+3. **时间跨度**：行情数据接口的分钟周期单次请求日期跨度不超过30天
 4. **全推数据**：使用`code=all`参数时请注意数据量较大
 5. **增量更新接口**：严格限流，请勿频繁调用
 
@@ -736,21 +855,15 @@ print(f"数据条数: {len(df)}")
 ## 🔗 相关链接
 
 - **官方网站**：[http://www.xtick.top/](http://www.xtick.top/)
-- **API文档**：[飞书文档](https://ccn9lag3l54q.feishu.cn/wiki/ABenwEvDOiShYrkaLAJcFY5gnZf)
+- **API文档**：http://www.xtick.top/doc
+- **AI助手**： http://www.xtick.top/ai-assistant
+- **本地接口参考**：[references/apidoc.md](xtick/references/apidoc.md)
 - **金融指标API**：[http://www.xtick.top/indicator](http://www.xtick.top/indicator)
-- **GitHub**：[https://github.com/xticktop/xtick](https://github.com/xticktop/xtick)
-- **Gitee**：[https://gitee.com/xtick/xtick](https://gitee.com/xtick/xtick)
-- **Skills项目**：[https://github.com/xticktop/skills](https://github.com/xticktop/skills)
+- **GitHub项目**：[DemoXtickPython](https://github.com/xticktop/DemoXtickPython)
 
 ---
 
 ## 👥 交流与支持
-
-### QQ交流群
-
-欢迎加入QQ群进行交流（加群备注：**XTick**）
-
-<img src="./doc/images/qqGroup.png" alt="QQ群" width="300">
 
 ### 联系方式
 

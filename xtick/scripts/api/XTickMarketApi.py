@@ -121,6 +121,24 @@ def getTopFlowHolder(code: str, startDate: str, endDate: str, token: str = "", m
     return XTickUtil.request(url, method, params)
 
 
+def getCapital(code: str, startDate: str, endDate: str, token: str = "", method: str = "get") -> str:
+    """
+    股本表接口，数据范围为公司上市至今。
+
+    :param code: 股票代码，仅支持单个股票，不支持批量或all参数
+    :param startDate: 开始日期
+    :param endDate: 结束日期
+    :param token: 登录网站获取token
+    :param method: 请求方法，默认get
+    :return: JSON字符串
+    """
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/capital"
+    params = {"code": code, "startDate": startDate, "endDate": endDate, "token": token}
+    return XTickUtil.request(url, method, params)
+
+
 def getKlineMarket(type: int, code: str, fq: int, period: str, startDate: str, endDate: str, 
                    token: str = "", method: str = "get") -> str:
     """

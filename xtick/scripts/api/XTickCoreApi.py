@@ -9,13 +9,14 @@ from xtick.scripts.util import XTickUtil
 '''
 
 
-def getCoreBidTime(type: int, code: str, token: str = "", method: str = "get") -> str:
+def getCoreBidTime(type: int, code: str, token: str = "", method: str = "get", option: str = "") -> str:
     """
     竞价数据-实时接口
     获取沪深京股票交易日盘中实时竞价数据，竞价时间段：9:15-9:25。
     
     :param type: 标的类型，1-沪深京A股
     :param code: 股票代码。支持单个、批量(最多50个)、all全市场
+    :param option: 可选的JSON过滤与排序参数
     :param token: 登录网站获取token
     :param method: 请求方法，默认get
     :return: JSON字符串
@@ -24,6 +25,8 @@ def getCoreBidTime(type: int, code: str, token: str = "", method: str = "get") -
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/core/bidtime"
     params = {"type": type, "code": code, "token": token}
+    if option:
+        params["option"] = option
     return XTickUtil.request(url, method, params)
 
 
@@ -162,4 +165,13 @@ def getCoreFenjia(type: int, code: str, tradeDate: str, token: str = "", method:
         token = Config.TOKEN
     url = Config.SERVER_URL + "/doc/core/fenjia"
     params = {"type": type, "tradeDate": tradeDate, "code": code, "token": token}
+    return XTickUtil.request(url, method, params)
+
+
+def getCoreBatchKline(type: int, code: str, time: int, period: str, token: str = "", method: str = "get") -> str:
+    """盘中批量获取K线；time为0取最新，-1取当天全部，或传入K线时间戳。"""
+    if not token:
+        token = Config.TOKEN
+    url = Config.SERVER_URL + "/doc/core/batchkline"
+    params = {"type": type, "code": code, "time": time, "period": period, "token": token}
     return XTickUtil.request(url, method, params)
